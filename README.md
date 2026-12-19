@@ -203,3 +203,33 @@ Internet access from each permitted VLAN
 Firewall port-filtering verification
 Additional service-specific ACL testing
 
+Project Roadmap
+
+Completed
+ Design segmented network architecture
+ Configure seven VLANs
+ Implement inter-VLAN routing
+ Configure centralized DHCP and DNS
+ Deploy guest-only wireless access
+ Configure VLAN access control lists
+ Implement DNS and shared-resource exceptions
+ Integrate network printer and NAS
+ Connect ASA 5505 to Cisco 2911
+ Configure inbound and outbound firewall ACLs
+ Document project in GitHub
+
+Planned Development
+ Connect firewall to simulated ISP
+ Configure default routing
+ Implement NAT/PAT
+ Validate Internet connectivity
+ Test firewall port restrictions
+ Review infrastructure management security
+ Configure network monitoring and logging
+ Develop backup and recovery strategy
+ Evaluate future network expansion
+
+Long-Term Objectives
+The ultimate goal is to translate the validated Packet Tracer design into a functional physical home network and lab.
+
+Future development will emphasize network security, scalability, centralized administration, and practical cybersecurity skills. Features of the lab will include a majority of the network being wired. Devices that do not have the ability to be connected by cabling will be limited to the Guest network. The Guest network will have wired options as well.
