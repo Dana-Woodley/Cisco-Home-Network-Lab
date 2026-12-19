@@ -100,7 +100,59 @@ Exceptions are introduced only when specific services require cross-VLAN communi
 
 Firewall and ACL policies will be reviewed and refined as the network develops.
 
+Network Services
+DHCP and DNS
+A centralized server, SRV1, provides DHCP and DNS services for the network.
+
+Server Configuration:
+
+Hostname: SRV1
+IP Address: 172.16.50.10
+VLAN: 50
+Default Gateway: 172.16.50.1
+DHCP scopes are configured for the operational VLANs. The Cisco 2911 uses DHCP relay to forward client requests to SRV1.
+
+The addressing strategy separates infrastructure, reserved devices, and dynamically assigned clients.
+
+DNS
+SRV1 provides internal hostname resolution.
+
+Selected VLANs have DNS-specific ACL exceptions allowing TCP and UDP port 53 while maintaining restrictions on other server resources.
+
+Shared Printer
+IP Address: 172.16.50.20
+VLAN: 50
+Printer access is permitted from:
+
+Home
+SOHO
+Management
+Private
+Guest and IoT networks are denied printer access.
+
+Network-Attached Storage
+Hostname: NAS1
+IP Address: 172.16.50.30
+VLAN: 50
+Switch Port: Fa0/1
+NAS access is permitted from:
+
+Home
+SOHO
+Management
+Private
+Guest and IoT networks are denied NAS access.
+
+RAID configuration is planned for the physical NAS. Packet Tracer currently models the NAS using a server device rather than simulating physical RAID.
+
+DHCP Reservation Strategy
+The planned production network will use DHCP reservations for network infrastructure and IoT devices.
+
+Packet Tracer uses static IP assignments to represent these future reservations.
+
+Dynamic DHCP addressing is retained for temporary and guest devices.
 Validation Status
 Internal VLAN isolation has been tested.
 
 Firewall inbound and outbound ACLs have been configured, but end-to-end Internet filtering remains to be tested after ISP connectivity is established.
+
