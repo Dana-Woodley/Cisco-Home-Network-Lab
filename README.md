@@ -19,3 +19,43 @@ The project also serves as a practical cybersecurity and networking portfolio, d
 
 Project Status
 Active development. Core LAN infrastructure and VLAN segmentation are configured. Firewall security policies have been established, with ISP connectivity and additional testing planned.
+
+Network Architecture
+The network uses a segmented architecture designed to separate household, business, private, guest, and IoT traffic.
+
+Core Infrastructure
+Router: Cisco 2911
+Core Switch: Cisco Catalyst 2960
+Firewall: Cisco ASA 5505
+Wireless Access Point: AP-PT-AC
+Server: Centralized DHCP and DNS
+Network Printer: Shared infrastructure
+NAS: Centralized network storage
+VLAN Configuration
+VLAN	Network	Purpose
+10	172.16.10.0/24	Home
+20	172.16.20.0/24	SOHO/Office
+30	172.16.30.0/24	Management
+40	172.16.40.0/24	Guest Wireless
+50	172.16.50.0/24	Servers and Infrastructure
+60	172.16.60.0/24	Private
+70	172.16.70.0/24	IoT
+Network Design
+The Cisco 2911 provides inter-VLAN routing through 802.1Q subinterfaces.
+
+The Catalyst 2960 provides Layer 2 VLAN segmentation.
+
+The ASA 5505 provides perimeter firewall protection, with inbound and outbound ACLs configured.
+
+The DHCP and DNS server, printer, and NAS reside in VLAN 50.
+
+Guest wireless traffic is isolated in VLAN 40.
+
+Smart TVs and other IoT devices are assigned to VLAN 70.
+
+Current Development Status
+The internal network is operational, with VLAN routing, DHCP, DNS, and baseline ACL security configured.
+
+The ASA firewall is connected to the router, and its inbound and outbound filtering policies are configured.
+
+ISP connectivity, NAT, and end-to-end Internet access remain under development.
