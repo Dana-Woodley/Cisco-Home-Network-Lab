@@ -156,3 +156,50 @@ Internal VLAN isolation has been tested.
 
 Firewall inbound and outbound ACLs have been configured, but end-to-end Internet filtering remains to be tested after ISP connectivity is established.
 
+Network Testing and Validation
+Connectivity Testing
+Network connectivity was validated using ICMP ping tests in Cisco Packet Tracer.
+
+The following components were successfully tested:
+
+Router-to-switch connectivity
+VLAN default gateway connectivity
+Inter-VLAN routing
+Management access to shared infrastructure
+Wireless Guest VLAN connectivity
+Printer connectivity
+NAS connectivity
+Security Testing
+Extended ACLs were tested to verify network isolation.
+
+Validated restrictions include:
+
+Private VLAN isolation from other user VLANs
+SOHO isolation from unauthorized networks
+Home VLAN access restrictions
+Guest VLAN isolation
+Private VLAN access to approved shared resources
+DNS and DHCP Testing
+DHCP address assignment was verified for Guest devices.
+
+DNS exceptions were configured for Guest, Private, and IoT networks.
+
+Additional DNS functionality and security testing will continue as the network develops.
+
+Troubleshooting Experience
+During implementation, several issues were identified and corrected:
+
+Router-to-switch physical connectivity failure.
+Incorrect VLAN switchport assignments.
+ACL entries placed after a permit statement.
+Wireless router incompatibility with the intended guest-only access point design.
+DNS access restrictions caused by VLAN ACLs.
+Outstanding Validation
+The following testing remains:
+
+ISP connectivity
+NAT/PAT functionality
+Internet access from each permitted VLAN
+Firewall port-filtering verification
+Additional service-specific ACL testing
+
