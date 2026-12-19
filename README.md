@@ -2,7 +2,11 @@ Cisco Home Network & Lab
 Project Overview
 This project documents the design, configuration, and testing of a segmented home and small-office network using Cisco Packet Tracer.
 
+Network Topology
+The following diagram illustrates the current Cisco Packet Tracer network architecture, including VLAN segmentation, routing, firewall protection, and connected devices.
 The objective is to develop a segmented home network architecture that supports household devices, business operations, private lab computing, shared infrastructure, guest wireless access, and IoT devices; all secure from each other and from the outside.
+<img width="1857" height="665" alt="network topology" src="https://github.com/user-attachments/assets/861d2693-0c61-42e4-b762-07d06d683fe5" />
+
 
 The network incorporates enterprise networking and cybersecurity principles, including:
 
