@@ -59,3 +59,48 @@ The internal network is operational, with VLAN routing, DHCP, DNS, and baseline 
 The ASA firewall is connected to the router, and its inbound and outbound filtering policies are configured.
 
 ISP connectivity, NAT, and end-to-end Internet access remain under development.
+
+Network Security
+VLAN Access Control
+Extended ACLs are configured on the Cisco 2911 router to control communication between network segments.
+
+VLAN	Security Policy
+10 - Home	Restricted from other user VLANs; shared services permitted
+20 - SOHO	Isolated from other user VLANs; shared services permitted
+30 - Management	Administrative access to all VLANs
+40 - Guest	Internet access and DNS exception only
+50 - Server	Hosts shared infrastructure and services
+60 - Private	Isolated with specific DNS, printer, and NAS exceptions
+70 - IoT	Isolated with a DNS exception
+Firewall Security
+A Cisco ASA 5505 provides perimeter security.
+
+The firewall has separate inbound and outbound access control policies.
+
+The following destination ports are explicitly blocked:
+
+Port	Protocol	Service
+20	TCP	FTP Data
+21	TCP	FTP Control
+23	TCP	Telnet
+25	TCP	SMTP
+69	UDP	TFTP
+80	TCP	HTTP
+110	TCP	POP3
+143	TCP	IMAP
+161	UDP	SNMP
+389	TCP/UDP	LDAP
+512	TCP/UDP	Remote Execution / Comsat
+HTTPS (TCP 443) is not included in the blocked-port list.
+
+Security Approach
+The network follows a segmented security architecture that limits communication between trust zones.
+
+Exceptions are introduced only when specific services require cross-VLAN communication.
+
+Firewall and ACL policies will be reviewed and refined as the network develops.
+
+Validation Status
+Internal VLAN isolation has been tested.
+
+Firewall inbound and outbound ACLs have been configured, but end-to-end Internet filtering remains to be tested after ISP connectivity is established.
